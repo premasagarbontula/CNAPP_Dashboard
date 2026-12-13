@@ -82,13 +82,13 @@ A responsive React-based dashboard for visualizing cloud security information ac
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/premasagarbontula/CNAPP_Dashboard.git
+   git clone https://github.com/premasagarbontula/CNAPP_Dashboard.git Dashboard
    ```
 
 2. Navigate to the project directory:
 
    ```bash
-   cd CNAPP_Dashboard
+   cd Dashboard
    ```
 
 3. Install the dependencies:
