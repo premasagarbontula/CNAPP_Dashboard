@@ -9,6 +9,7 @@ const Navbar = ({ onAddWidget }) => {
   const pathnames = location.pathname.split("/").filter(Boolean);
   const dispatch = useDispatch();
   const searchQuery = useSelector((state) => state.search.query);
+  const isDashboard = location.pathname.startsWith("/dashboard-v2");
 
   return (
     <div className="flex justify-between items-center p-3 border-b bg-white">
@@ -40,22 +41,24 @@ const Navbar = ({ onAddWidget }) => {
       </div>
 
       {/* Search + Add Widget */}
-      <div className="flex items-center space-x-3">
-        <input
-          type="text"
-          value={searchQuery}
-          onChange={(e) => dispatch(setSearchQuery(e.target.value))}
-          placeholder="Search widgets..."
-          className="border rounded-md px-3 py-1 w-64"
-        />
-        <button
-          onClick={onAddWidget}
-          className="flex items-center space-x-2 px-3 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
-        >
-          <Plus size={18} />
-          <span>Add Widget</span>
-        </button>
-      </div>
+      {isDashboard && (
+        <div className="flex items-center space-x-3">
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => dispatch(setSearchQuery(e.target.value))}
+            placeholder="Search widgets..."
+            className="border rounded-md px-3 py-1 w-64"
+          />
+          <button
+            onClick={onAddWidget}
+            className="flex items-center space-x-2 px-3 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
+          >
+            <Plus size={18} />
+            <span>Add Widget</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 };
