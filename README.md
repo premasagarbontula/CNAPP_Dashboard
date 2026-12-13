@@ -3,6 +3,7 @@
 A modern, responsive analytics dashboard built with React featuring multiple widget categories, dynamic widget management, and a clean user interface.
 
 ## App Demo
+
 You can view the deployed project here:  
 👉 [CNAPP Dashboard Demo](https://polite-cuchufli-bb92dd.netlify.app/)
 
@@ -10,7 +11,7 @@ You can view the deployed project here:
 
 ## ✨ Dashboard Screenshots
 
- **Home Page**
+**Home Page**
 
 ![Home Page View](./src/assets/Home_page_view.png)
 
@@ -112,7 +113,6 @@ src/
 │   ├── Dashboard.jsx
 │   └── Home.jsx
 ├── redux/
-│   ├── dashboardSlice.js
 │   ├── searchSlice.js
 │   ├── store.js
 │   └── widgetSlice.js

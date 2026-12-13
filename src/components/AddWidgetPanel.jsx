@@ -19,8 +19,9 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
   const [pending, setPending] = useState([]);
 
   useEffect(() => {
-    if (categoryId && categoryId !== activeTab) setActiveTab(categoryId);
-    else if (!activeTab && categories.length) setActiveTab(categories[0].id);
+    if (categoryId) {
+      setActiveTab(categoryId);
+    }
   }, [categoryId]);
 
   const activeCategory = categories.find((c) => c.id === activeTab);
