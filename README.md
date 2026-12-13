@@ -4,7 +4,7 @@ A responsive React-based dashboard for visualizing cloud security information ac
 
 ## Live Demo
 
-[View the CNAPP Dashboard](https://polite-cuchufli-bb92dd.netlify.app/dashboard-v2)
+[View the CNAPP Dashboard](https://polite-cuchufli-bb92dd.netlify.app/)
 
 ---
 
