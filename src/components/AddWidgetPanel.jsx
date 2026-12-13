@@ -16,7 +16,6 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
   const [showForm, setShowForm] = useState(false);
   const [newTitle, setNewTitle] = useState("");
   const [newText, setNewText] = useState("");
-  const [pending, setPending] = useState([]);
 
   useEffect(() => {
     if (categoryId) {
@@ -43,36 +42,20 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
     );
   }, [categories, activeCategory, searchQuery]);
 
-  const handleAddToPending = () => {
+  const handleAddWidget = () => {
     if (!newTitle.trim()) return;
-    setPending((p) => [
-      {
-        id: `pending-${Date.now()}`,
+
+    dispatch(
+      addWidget({
         categoryId: activeTab,
         title: newTitle.trim(),
         text: newText.trim(),
-        visible: true,
-      },
-      ...p,
-    ]);
+      }),
+    );
+
     setNewTitle("");
     setNewText("");
     setShowForm(false);
-  };
-
-  const handleConfirm = () => {
-    pending.forEach((w) => {
-      dispatch(
-        addWidget({
-          categoryId: w.categoryId,
-          title: w.title,
-          text: w.text,
-        }),
-      );
-    });
-
-    setPending([]);
-    onClose?.();
   };
 
   if (!categories.length) return null;
@@ -90,7 +73,7 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
             <button
               key={cat.id}
               onClick={() => setActiveTab(cat.id)}
-              className={`pb-2 font-medium ${
+              className={`pb-2 font-medium cursor-pointer ${
                 activeTab === cat.id
                   ? "border-b-2 border-blue-600 text-blue-600"
                   : "text-gray-600 hover:text-blue-500"
@@ -98,25 +81,6 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
             >
               {cat.id}
             </button>
-          ))}
-        </div>
-      )}
-
-      {pending.length > 0 && (
-        <div className="mt-4">
-          <div className="text-sm font-medium mb-2">New widget(s) to add</div>
-          {pending.map((w) => (
-            <div
-              key={w.id}
-              className="border rounded p-2 flex justify-between items-start"
-            >
-              <div>
-                <div className="font-semibold text-sm">{w.title}</div>
-                {w.text && (
-                  <div className="text-xs text-gray-500 mt-1">{w.text}</div>
-                )}
-              </div>
-            </div>
           ))}
         </div>
       )}
@@ -151,7 +115,10 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
                   <span className="text-sm">{widget.title}</span>
                 </label>
                 <button
-                  className="text-red-500"
+                  className="w-8 h-8 flex items-center justify-center rounded-lg
+           text-red-600 bg-red-50 hover:bg-red-100
+           border border-red-200 cursor-pointer
+           transition-colors"
                   onClick={() =>
                     dispatch(
                       removeWidgetPermanently({
@@ -186,6 +153,7 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
             value={newTitle}
             onChange={(e) => setNewTitle(e.target.value)}
             className="w-full border rounded px-2 py-1 mb-2"
+            required
           />
           <textarea
             placeholder="Widget Text (optional)"
@@ -196,37 +164,42 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
           />
           <div className="flex justify-between">
             <button
-              className="px-3 py-1 border rounded text-sm"
-              onClick={() => setShowForm(false)}
+              className="px-3 py-1 border rounded text-sm cursor-pointer"
+              onClick={() => {
+                setNewTitle("");
+                setNewText("");
+                setShowForm(false);
+              }}
             >
               Cancel
             </button>
             <button
-              className="px-3 py-1 bg-blue-500 text-white rounded text-sm"
-              onClick={handleAddToPending}
+              className="mt-4 px-3 py-2 w-full border border-gray-300
+           rounded-lg bg-gray-50 text-gray-800
+           hover:bg-gray-100 cursor-pointer transition-colors"
+              onClick={handleAddWidget}
             >
-              Add to list
+              Add Widget
             </button>
           </div>
         </div>
       ) : (
         <button
-          className="mt-4 px-3 py-2 w-full border rounded bg-gray-100 hover:bg-gray-200 text-sm"
+          className="mt-4 px-3 py-2 w-full border rounded bg-gray-100 hover:bg-gray-200 text-sm cursor-pointer"
           onClick={() => setShowForm(true)}
         >
           + Add Widget
         </button>
       )}
 
-      <div className="mt-6 flex justify-end space-x-2">
-        <button onClick={onClose} className="px-3 py-1 border rounded">
-          Cancel
-        </button>
+      <div className="mt-6 flex justify-end">
         <button
-          onClick={handleConfirm}
-          className="px-3 py-1 bg-blue-500 text-white rounded"
+          onClick={onClose}
+          className="px-5 py-2 border border-gray-300 rounded-lg
+           text-white bg-blue-400 hover:bg-red-300
+           cursor-pointer transition-colors"
         >
-          Confirm
+          Close
         </button>
       </div>
     </div>
