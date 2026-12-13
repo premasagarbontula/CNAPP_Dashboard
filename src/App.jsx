@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
@@ -6,25 +6,19 @@ import Dashboard from "./pages/Dashboard";
 
 const Layout = () => {
   const [searchQuery, setSearchQuery] = useState("");
-  const [showAddWidget, setShowAddWidget] = useState(false);
   const [activeCategory, setActiveCategory] = useState(null);
 
   return (
     <>
       <Navbar
-        onAddWidget={() => {
-          setActiveCategory("CSPM"); // ✅ open with CSPM by default
-          setShowAddWidget(true);
-        }}
+        onAddWidget={() => setActiveCategory("CSPM")}
         searchQuery={searchQuery}
         setSearchQuery={setSearchQuery}
       />
-      {/* Pass props down to child routes */}
+
       <Outlet
         context={{
           searchQuery,
-          showAddWidget,
-          setShowAddWidget,
           activeCategory,
           setActiveCategory,
         }}

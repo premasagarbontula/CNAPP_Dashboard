@@ -1,4 +1,3 @@
-import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import CSPMDashboardWidget from "../components/CSPMDashboardWidgets";
 import CWPPDashboardWidget from "../components/CWPPDashboardWidget";
@@ -10,13 +9,8 @@ import { useOutletContext } from "react-router-dom";
 const Dashboard = () => {
   const categories = useSelector((state) => state.widgets.categories);
   const searchQuery = useSelector((state) => state.search.query);
-  const [activeCategory, setActiveCategory] = useState(null);
 
-  const {
-    showAddWidget,
-    setShowAddWidget,
-    activeCategory: globalActiveCategory,
-  } = useOutletContext();
+  const { activeCategory, setActiveCategory } = useOutletContext();
   const dispatch = useDispatch();
 
   // Filter widgets by search query (case-insensitive)
@@ -139,16 +133,7 @@ const Dashboard = () => {
         );
       })}
 
-      {/* Global AddWidget Panel */}
-      {showAddWidget && (
-        <AddWidgetPanel
-          categoryId={globalActiveCategory || "CSPM"}
-          searchQuery={searchQuery}
-          onClose={() => setShowAddWidget(false)}
-        />
-      )}
-
-      {/* Per-category AddWidget Panel */}
+      {/* Add Widget Panel */}
       {activeCategory && (
         <AddWidgetPanel
           categoryId={activeCategory}
