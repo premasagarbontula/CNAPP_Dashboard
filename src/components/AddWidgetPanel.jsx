@@ -11,7 +11,7 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
   const categories = useSelector((state) => state.widgets.categories || []);
 
   const [activeTab, setActiveTab] = useState(
-    categoryId || categories[0]?.id || ""
+    categoryId || categories[0]?.id || "",
   );
   const [showForm, setShowForm] = useState(false);
   const [newTitle, setNewTitle] = useState("");
@@ -30,7 +30,7 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
       const q = searchQuery.toLowerCase();
       return categories
         .flatMap((cat) =>
-          cat.widgets.map((w) => ({ ...w, categoryId: cat.id }))
+          cat.widgets.map((w) => ({ ...w, categoryId: cat.id })),
         )
         .filter((w) => w.title.toLowerCase().includes(q));
     }
@@ -47,6 +47,7 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
     setPending((p) => [
       {
         id: `pending-${Date.now()}`,
+        categoryId: activeTab,
         title: newTitle.trim(),
         text: newText.trim(),
         visible: true,
@@ -62,12 +63,13 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
     pending.forEach((w) => {
       dispatch(
         addWidget({
-          categoryId: activeCategory?.id || "CSPM",
+          categoryId: w.categoryId,
           title: w.title,
           text: w.text,
-        })
+        }),
       );
     });
+
     setPending([]);
     onClose?.();
   };
@@ -123,7 +125,7 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
         {allWidgets.length ? (
           allWidgets.map((widget) => {
             const parentCategory = categories.find(
-              (c) => c.id === widget.categoryId
+              (c) => c.id === widget.categoryId,
             );
             const isVisible = widget.visible ?? true;
 
@@ -141,7 +143,7 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
                         toggleWidgetVisibility({
                           categoryId: parentCategory.id,
                           widgetId: widget.id,
-                        })
+                        }),
                       )
                     }
                   />
@@ -154,7 +156,7 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
                       removeWidgetPermanently({
                         categoryId: parentCategory.id,
                         widgetId: widget.id,
-                      })
+                      }),
                     )
                   }
                 >

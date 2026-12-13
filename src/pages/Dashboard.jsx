@@ -12,14 +12,18 @@ const Dashboard = () => {
   const searchQuery = useSelector((state) => state.search.query);
   const [activeCategory, setActiveCategory] = useState(null);
 
-  const { showAddWidget, setShowAddWidget } = useOutletContext();
+  const {
+    showAddWidget,
+    setShowAddWidget,
+    activeCategory: globalActiveCategory,
+  } = useOutletContext();
   const dispatch = useDispatch();
 
   // Filter widgets by search query (case-insensitive)
   const filterWidgets = (widgets) => {
     if (!searchQuery) return widgets;
     return widgets.filter((w) =>
-      w.title.toLowerCase().includes(searchQuery.toLowerCase())
+      w.title.toLowerCase().includes(searchQuery.toLowerCase()),
     );
   };
 
@@ -28,7 +32,7 @@ const Dashboard = () => {
       <h1 className="text-2xl font-bold mb-4 ">CNAPP Dashboard</h1>
       {categories.map((category) => {
         const filteredWidgets = filterWidgets(
-          category.widgets.filter((w) => w.visible !== false)
+          category.widgets.filter((w) => w.visible !== false),
         );
 
         if (filteredWidgets.length === 0) return null; // skip empty categories
@@ -53,7 +57,7 @@ const Dashboard = () => {
                           toggleWidgetVisibility({
                             categoryId: category.id,
                             widgetId: widget.id,
-                          })
+                          }),
                         )
                       }
                     />
@@ -70,7 +74,7 @@ const Dashboard = () => {
                           toggleWidgetVisibility({
                             categoryId: category.id,
                             widgetId: widget.id,
-                          })
+                          }),
                         )
                       }
                     />
@@ -89,7 +93,7 @@ const Dashboard = () => {
                           toggleWidgetVisibility({
                             categoryId: category.id,
                             widgetId: widget.id,
-                          })
+                          }),
                         )
                       }
                     />
@@ -110,7 +114,7 @@ const Dashboard = () => {
                             toggleWidgetVisibility({
                               categoryId: category.id,
                               widgetId: widget.id,
-                            })
+                            }),
                           )
                         }
                         className="text-gray-400 hover:text-red-500 text-lg"
@@ -138,7 +142,7 @@ const Dashboard = () => {
       {/* Global AddWidget Panel */}
       {showAddWidget && (
         <AddWidgetPanel
-          categoryId="CSPM"
+          categoryId={globalActiveCategory || "CSPM"}
           searchQuery={searchQuery}
           onClose={() => setShowAddWidget(false)}
         />

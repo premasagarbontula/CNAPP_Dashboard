@@ -13,7 +13,7 @@ const Layout = () => {
     <>
       <Navbar
         onAddWidget={() => {
-          setActiveCategory("csmp"); // ✅ open with CSMP by default
+          setActiveCategory("CSPM"); // ✅ open with CSPM by default
           setShowAddWidget(true);
         }}
         searchQuery={searchQuery}

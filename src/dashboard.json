@@ -55,7 +55,7 @@
           "title": "Image Risk Assessment",
           "type": "registry",
           "totalLabel": "Total Vulnerabilities",
-          "totalValue": 8240,
+          "totalValue": 1640,
           "states": [
             { "name": "Critical", "value": 120, "color": "#4b1d06" },
             { "name": "High", "value": 240, "color": "#ef4444" },
