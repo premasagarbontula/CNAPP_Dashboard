@@ -115,10 +115,7 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
                   <span className="text-sm">{widget.title}</span>
                 </label>
                 <button
-                  className="w-8 h-8 flex items-center justify-center rounded-lg
-           text-red-600 bg-red-50 hover:bg-red-100
-           border border-red-200 cursor-pointer
-           transition-colors"
+                  className="w-8 h-8 flex items-center justify-center rounded-lg text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 cursor-pointer transition-colors"
                   onClick={() =>
                     dispatch(
                       removeWidgetPermanently({
@@ -162,9 +159,9 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
             className="w-full border rounded px-2 py-1 mb-2"
             rows={3}
           />
-          <div className="flex justify-between">
+          <div className="flex justify-between items-center">
             <button
-              className="px-3 py-1 border rounded text-sm cursor-pointer"
+              className="px-3 py-1 rounded-lg font-semibold bg-red-500 text-white hover:bg-red-500 hover:text-black transition-colors cursor-pointer"
               onClick={() => {
                 setNewTitle("");
                 setNewText("");
@@ -174,9 +171,7 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
               Cancel
             </button>
             <button
-              className="mt-4 px-3 py-2 w-full border border-gray-300
-           rounded-lg bg-gray-50 text-gray-800
-           hover:bg-gray-100 cursor-pointer transition-colors"
+              className=" px-3 py-1 rounded-lg font-semibold bg-gray-200 text-gray-800 hover:bg-blue-500 hover:text-white cursor-pointer transition-colors"
               onClick={handleAddWidget}
             >
               Add Widget
@@ -185,7 +180,7 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
         </div>
       ) : (
         <button
-          className="mt-4 px-3 py-2 w-full border rounded bg-gray-100 hover:bg-gray-200 text-sm cursor-pointer"
+          className="mt-4 px-3 py-2 w-full border font-semibold rounded bg-gray-100 hover:bg-gray-200 text-sm cursor-pointer"
           onClick={() => setShowForm(true)}
         >
           + Add Widget
@@ -195,9 +190,7 @@ const AddWidgetPanel = ({ categoryId, onClose, searchQuery }) => {
       <div className="mt-6 flex justify-end">
         <button
           onClick={onClose}
-          className="px-5 py-2 border border-gray-300 rounded-lg
-           text-white bg-blue-400 hover:bg-red-300
-           cursor-pointer transition-colors"
+          className="px-5 py-2 border border-gray-300 font-semibold rounded-lg text-white bg-red-500 hover:bg-red-300 hover:text-black cursor-pointer transition-colors"
         >
           Close
         </button>
