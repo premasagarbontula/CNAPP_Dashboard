@@ -1,108 +1,144 @@
-# React Analytics Dashboard
+# CNAPP Dashboard
 
-A modern, responsive analytics dashboard built with React featuring multiple widget categories, dynamic widget management, and a clean user interface.
+A responsive React-based dashboard for visualizing cloud security information across CSPM, CWPP, and container registry scan categories. The application supports dynamic widget management, category-based organization, and widget search.
 
-## App Demo
+## Live Demo
 
-You can view the deployed project here:  
-👉 [CNAPP Dashboard Demo](https://polite-cuchufli-bb92dd.netlify.app/)
+[View the CNAPP Dashboard](https://polite-cuchufli-bb92dd.netlify.app/dashboard-v2)
 
 ---
 
-## ✨ Dashboard Screenshots
+## Dashboard Screenshots
 
-**Home Page**
+### 1. Home Page
 
-![Home Page View](./src/assets/Home_page_view.png)
+![Home Page](./src/assets/Home_page_view.png)
 
-**Dashboard Page**
+### 2. Dashboard Overview
 
-![Dashboard View](./src/assets/Dashboard_view.png)
+![Dashboard Overview](./src/assets/Dashboard_view.png)
 
-**Add Widget**
+### 3. Add and Manage Widgets
 
-![Add Widget View](./src/assets/Add_widget_view.png)
+![Add Widget Panel](./src/assets/Add_widget_view.png)
 
-**Search Filter**
+### 4. Search and Filter Widgets
 
-![Search Filter View](./src/assets/Search_filter_view.png)
+![Widget Search](./src/assets/Search_filter_view.png)
 
-## ✨ Features
+---
 
-### Widget Management
+## Features
 
-- **Multiple Categories**: CSPM, CWPP, and Registry Scan dashboards
-- **Dynamic Widgets**: Add, remove, and customize widgets in real-time
-- **Search Functionality**: Filter widgets across all categories
-- **Interactive Charts**: Donut charts, line graphs, and registry visualizations
+### Dashboard and Widget Management
+
+- **Category-based dashboards:** Organizes widgets under CSPM, CWPP, and Registry Scan categories.
+- **Dynamic widget management:** Add custom widgets with a title and text, and remove widgets when they are no longer required.
+- **Widget visibility controls:** Show or hide available widgets using the widget management panel.
+- **Cross-category search:** Search for widgets by title across dashboard categories.
+- **Data visualizations:** Displays dashboard information using donut charts, line charts, and registry scan visualizations.
 
 ### User Interface
 
-- **Responsive Design**: Fully responsive layout using Tailwind CSS
-- **Breadcrumb Navigation**: Easy navigation through dashboard sections
-- **Clean & Modern UI**: Consistent design language throughout
-- **Interactive Controls**: Intuitive widget management panel
+- **Responsive layout:** Adapts to different screen sizes using Tailwind CSS.
+- **Navigation:** Provides navigation between the home page and dashboard.
+- **Reusable components:** Uses separate components for dashboard widgets and widget management.
+- **Interactive controls:** Provides controls for adding, removing, searching, and managing widgets.
 
-### Technical Features
+### Technical Implementation
 
-- **State Management**: Centralized state handling with Redux Toolkit
-- **Routing**: Client-side routing with React Router
-- **Component Architecture**: Reusable and maintainable component structure
-- **Modern Tooling**: Built with latest React features and best practices
+- **State management:** Uses Redux Toolkit to manage dashboard widget and search state.
+- **Routing:** Uses React Router for client-side navigation.
+- **Configuration-driven rendering:** Uses JSON data to define dashboard categories and their initial widgets.
+- **Component-based architecture:** Separates pages, reusable components, and Redux logic.
 
-## 🚀 Installation
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React | User interface development |
+| Vite | Development server and production build |
+| JavaScript | Application logic |
+| Redux Toolkit | State management |
+| React Redux | Connecting React components to the Redux store |
+| React Router | Client-side routing |
+| Tailwind CSS | Styling and responsive layouts |
+| Recharts | Charts and data visualizations |
+| Lucide React / React Icons | Icons |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (LTS version recommended)
+- npm
+
+### Installation
 
 1. Clone the repository:
 
-```bash
-git clone https://github.com/yourusername/react-analytics-dashboard.git
-cd react-analytics-dashboard
-```
+   ```bash
+   git clone https://github.com/premasagarbontula/CNAPP_Dashboard.git
+   ```
 
-2. Install dependencies:
+2. Navigate to the project directory:
 
-```bash
-npm install
-# or
-yarn install
-```
+   ```bash
+   cd CNAPP_Dashboard
+   ```
 
-3. Start the development server:
+3. Install the dependencies:
 
-```bash
-npm run dev
-# or
-yarn dev
-```
+   ```bash
+   npm install
+   ```
 
-## 📖 Usage
+4. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Open the local URL displayed in the terminal (Vite uses `http://localhost:5173` by default).
+
+### Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the local development server |
+| `npm run build` | Creates an optimized production build |
+| `npm run preview` | Previews the production build locally |
+| `npm run lint` | Runs ESLint checks |
+
+---
+
+## Usage
 
 ### Accessing the Dashboard
 
-1. Navigate to the application in your browser
-2. Click "Go to Dashboard V2" on the home page
-3. Browse through different widget categories (CSPM, CWPP, Registry)
+1. Open the application.
+2. Select **Go to Dashboard V2** from the home page.
+3. Explore the CSPM, CWPP, and Registry Scan dashboard categories.
 
 ### Managing Widgets
 
-- **Add Widget**: Click the "+ Add Widget" button in any category section
-- **Remove Widget**: Click the "×" button on any widget
-- **Search Widgets**: Use the search bar in the navigation to filter widgets
-- **Customize View**: Toggle widget visibility in the Add Widget panel
+- **Add a widget:** Select **Add Widget** within a dashboard category, enter a title and optional text, and add it to the dashboard.
+- **Remove a widget:** Use the remove control on the widget or remove it from the widget management panel.
+- **Show or hide a widget:** Use the checkbox controls in the widget management panel.
+- **Search widgets:** Enter a widget title in the navigation search field to filter matching widgets.
 
-## 💻 Tech Stack
+---
 
-- **React**: UI framework
-- **Redux Toolkit**: State management
-- **React Router**: Navigation and routing
-- **Tailwind CSS**: Styling and responsive design
-- **Recharts**: Data visualization
-- **Lucide Icons**: Modern icon system
+## Project Structure
 
-## 📁 Project Structure
-
-```
+```text
 src/
+├── assets/
+│   └── dashboard screenshots
 ├── components/
 │   ├── AddWidgetPanel.jsx
 │   ├── CSPMDashboardWidget.jsx
@@ -116,23 +152,43 @@ src/
 │   ├── searchSlice.js
 │   ├── store.js
 │   └── widgetSlice.js
-└── App.jsx
+├── App.jsx
+└── dashboard.json
 ```
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ---
 
-Built with ❤️ using React and modern web technologies.
+## Contributing
+
+Contributions are welcome. To contribute:
+
+1. Fork the repository.
+2. Create a feature branch:
+
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
+
+3. Commit your changes:
+
+   ```bash
+   git commit -m "Describe your changes"
+   ```
+
+4. Push the branch to your fork:
+
+   ```bash
+   git push origin feature/your-feature-name
+   ```
+
+5. Open a Pull Request.
+
+---
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.
+
+---
+
+Developed using React and modern frontend technologies.
